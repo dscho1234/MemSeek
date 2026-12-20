@@ -1,0 +1,16 @@
+---
+// The data sphere (public/datasphere/): four kinds of motion from our dataset, 64 neck-camera clips each, open
+// from cards into spheres and merge into one rotating sphere with a legend. Plain script, no build step.
+// Only one instance per page (the script looks up #datasphere).
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<link rel="stylesheet" href={`${base}datasphere/datasphere.css`} />
+<div
+  class="datasphere not-prose"
+  id="datasphere"
+  data-assets={`${base}datasphere/assets/`}
+  style="--ds-bg: var(--ms-cream); --ds-head: var(--ms-ink); --ds-text: var(--ms-ink-2); --ds-text-2: #6b6f76; --ds-num: var(--ms-ink); --ds-rule: #d9d1bd; --ds-accent: #406c97; font-family: var(--font-inter), system-ui, sans-serif;"
+>
+</div>
+<script is:inline defer src={`${base}datasphere/datasphere.js`}></script>

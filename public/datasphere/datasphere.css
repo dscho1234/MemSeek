@@ -1,0 +1,101 @@
+/* Data sphere figure (#datasphere). The --ds-* colours can be overridden by the host page; --ds-bg must be the
+   colour behind the figure (tiles at the back of a sphere fade toward it). */
+.datasphere {
+  --ds-bg: #f9f7f2;
+  --ds-head: #333333;
+  --ds-text: #3a3a3a;
+  --ds-text-2: #6b7280;
+  --ds-num: #222222;
+  --ds-rule: #d1d5db;
+  --ds-accent: #2f7d72;
+  position: relative; aspect-ratio: 16 / 9; margin-top: 1.75rem; overflow: hidden;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.datasphere[style*="height"] { aspect-ratio: auto; }          /* the script sets the height once it has measured */
+@media (max-width: 600px) { .datasphere { aspect-ratio: 3 / 4; } }
+.datasphere .ds-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; transition: opacity .35s ease; }
+.datasphere .ds-canvas.ds-drag { cursor: grabbing; }
+.datasphere .ds-canvas.ds-hit { cursor: pointer; }
+
+/* a clicked tile's clip, enlarged over the figure (the sphere stops underneath) */
+.ds-player { position: absolute; inset: 0; z-index: 5; opacity: 0; transition: opacity .35s ease;
+  background: rgba(245, 241, 229, .74); background: color-mix(in srgb, var(--ds-bg) 76%, transparent);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.ds-player[hidden] { display: none; }
+.ds-player.on { opacity: 1; }
+.ds-pmedia { position: absolute; overflow: hidden; border-radius: 12px; background: #1b1d22; transform-origin: 0 0;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .26); transition: transform .42s cubic-bezier(.2, .75, .2, 1), clip-path .42s cubic-bezier(.2, .75, .2, 1); will-change: transform; }
+.ds-pmedia canvas, .ds-pmedia video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.ds-pvideo { opacity: 0; transition: opacity .2s ease; cursor: pointer; }
+.ds-pvideo.on { opacity: 1; }
+.ds-pbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .85);
+  transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.ds-pclose { all: unset; position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(20, 22, 26, .6); color: #fff; font-size: 20px; line-height: 31px; text-align: center; cursor: pointer;
+  transition: background .2s; }
+.ds-pclose:hover { background: rgba(20, 22, 26, .85); }
+.ds-pclose:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
+.ds-pcap { position: absolute; text-align: center; color: var(--ds-text); font-size: 15.5px; line-height: 1.45;
+  opacity: 0; transition: opacity .3s ease .12s; }
+.ds-player.on .ds-pcap { opacity: 1; }
+.ds-pcap b { font-weight: 600; color: var(--ds-head); }
+.ds-pcap small { display: block; margin-top: 2px; color: var(--ds-text-2); font-size: 13.5px; }
+.ds-narrow .ds-pcap { font-size: 14px; }
+.datasphere .ds-videos { position: absolute; left: 0; bottom: 0; width: 2px; height: 2px; overflow: hidden; opacity: .01; pointer-events: none; }
+.datasphere .ds-videos video { width: 2px; height: 2px; }
+
+/* labels under the five cards / spheres (placed by the script) */
+.ds-label { position: absolute; left: 0; top: 0; opacity: 0; text-align: center; pointer-events: none; will-change: transform, opacity; }
+.ds-title { font-size: 16.5px; font-weight: 500; line-height: 1.3; color: var(--ds-head); }
+.ds-swap { display: grid; margin-top: 3px; }
+.ds-swap > div { grid-area: 1 / 1; }
+.ds-info { color: var(--ds-text-2); font-size: 15.5px; line-height: 1.4; }
+.ds-hours { opacity: 0; }
+.ds-hours b, .ds-row > b { font-weight: 300; letter-spacing: -.02em; color: var(--ds-num); font-variant-numeric: tabular-nums; }
+.ds-hours b { display: block; font-size: 28px; line-height: 1.1; }
+.ds-hours b small, .ds-row > b small { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--ds-text-2); margin-left: 3px; }
+.ds-note { display: block; margin-top: 3px; color: var(--ds-text-2); font-size: 14.5px; line-height: 1.4; }
+
+/* end state: legend beside (wide) or under (narrow) the merged sphere */
+.ds-legend { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
+.ds-end .ds-legend { pointer-events: auto; }
+.ds-legend-title { font-size: 19px; font-weight: 500; line-height: 1.3; color: var(--ds-head); margin-bottom: 12px; }
+.ds-legend-note { margin: -8px 0 12px; color: var(--ds-text-2); font-size: 14.5px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.ds-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 14px;
+  padding: 9px 2px; border-top: 1px solid var(--ds-rule); cursor: default; transition: opacity .3s ease; }
+.ds-row:last-child { border-bottom: 1px solid var(--ds-rule); }
+.ds-name { font-size: 16.5px; line-height: 1.35; color: var(--ds-text); }
+.ds-row > b { font-size: 26px; line-height: 1.1; white-space: nowrap; }
+.ds-sub { grid-column: 1 / -1; margin-top: 3px; color: var(--ds-text-2); font-size: 14.5px; line-height: 1.45; }
+.ds-hl .ds-row:not(.on) { opacity: .4; }
+.ds-tight .ds-row { grid-template-columns: minmax(0, 1fr); padding: 7px 2px; }
+.ds-tight .ds-row > b { font-size: 23px; margin-top: 2px; }
+.ds-tight .ds-legend-title { font-size: 17px; }
+
+.ds-replay { all: unset; position: absolute; left: 2px; bottom: 2px; padding: 6px 8px; border-radius: 6px; cursor: pointer;
+  color: var(--ds-text-2); font-size: 13.5px; letter-spacing: .08em; text-transform: uppercase; opacity: 0; visibility: hidden;
+  transition: opacity .4s, visibility .4s, color .2s; }
+.ds-done .ds-replay { opacity: 1; visibility: visible; }
+.ds-replay:hover { color: var(--ds-accent); }
+.ds-replay:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 1px; }
+.ds-fade .ds-canvas, .ds-fade .ds-label, .ds-fade .ds-legend { opacity: 0 !important; transition: opacity .35s ease; }
+.ds-static .ds-replay, .ds-capture .ds-replay { display: none; }
+
+/* no WebGL: the legend alone carries the numbers */
+.ds-nogl { aspect-ratio: auto; }
+.ds-nogl .ds-canvas, .ds-nogl .ds-label { display: none; }
+.ds-nogl .ds-legend { position: static; width: auto !important; max-width: 520px; margin: 1.25rem auto 0; }
+.ds-fallback { display: block; width: 100%; height: auto; border-radius: 12px; }
+.ds-nogl .ds-replay { display: none; }
+
+.ds-narrow .ds-replay { left: auto; bottom: auto; right: 2px; top: 2px; }
+.ds-narrow .ds-title { font-size: 14px; }
+.ds-narrow .ds-info { font-size: 13.5px; }
+.ds-narrow .ds-hours b { font-size: 20px; }
+.ds-narrow .ds-note { font-size: 12.5px; }
+.ds-narrow .ds-legend-title { font-size: 17px; margin-bottom: 8px; text-align: center; }
+.ds-narrow .ds-legend-note { margin: -4px 0 8px; text-align: center; font-size: 13.5px; }
+.ds-narrow .ds-row { padding: 7px 2px; }
+.ds-narrow .ds-name { font-size: 15px; }
+.ds-narrow .ds-row > b { font-size: 21px; }
+.ds-narrow .ds-sub { font-size: 13.5px; }

@@ -47,12 +47,27 @@ export default defineConfig({
     mdx(),
     react(),
   ],
+  // Inter for text and headings, JetBrains Mono for labels and numbers (the
+  // monospace labels of the paper figures), Source Serif 4 for the abstract.
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "Noto Sans",
-      cssVariable: "--font-noto-sans",
+      name: "Inter",
+      cssVariable: "--font-inter",
       weights: ["100 900"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "JetBrains Mono",
+      cssVariable: "--font-mono",
+      weights: ["400 700"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Source Serif 4",
+      cssVariable: "--font-serif",
+      weights: ["400 600"],
+      styles: ["normal", "italic"],
     },
   ],
   image: {

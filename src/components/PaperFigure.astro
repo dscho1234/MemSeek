@@ -1,0 +1,30 @@
+---
+// A paper figure in a white frame with a caption below (left-aligned, muted, like the paper).
+// Clicking the figure opens the full-size image (useful for the architecture figure on phones).
+import { Picture as AstroPicture } from "astro:assets";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  label?: string;
+  priority?: boolean;
+}
+
+const { src, alt, label, priority = false } = Astro.props;
+---
+
+<figure class="ms-figure not-prose ms-fade">
+  <a class="frame block" href={src.src} target="_blank" rel="noopener" title="Open the full-size figure">
+    <AstroPicture
+      src={src}
+      alt={alt}
+      layout="full-width"
+      formats={["avif", "webp"]}
+      priority={priority}
+    />
+  </a>
+  <figcaption class="ms-caption">
+    {label && <b>{label}</b>}
+    <slot />
+  </figcaption>
+</figure>

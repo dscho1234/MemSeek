@@ -1,0 +1,31 @@
+---
+// One page section: a full-bleed band (white or cream) with an eyebrow label and a heading.
+interface Props {
+  id: string;
+  eyebrow?: string;
+  title?: string;
+  band?: boolean;
+  wide?: boolean;
+}
+
+const { id, eyebrow, title, band = false, wide = false } = Astro.props;
+---
+
+<section id={id} class:list={["full-bleed ms-section", band && "ms-band"]}>
+  <div
+    class:list={[
+      "mx-auto px-6 [&>:last-child]:mb-0",
+      wide ? "max-w-[78rem]" : "max-w-[56rem]",
+    ]}
+  >
+    {
+      (eyebrow || title) && (
+        <div class="not-prose ms-fade mb-8">
+          {eyebrow && <p class="ms-eyebrow">{eyebrow}</p>}
+          {title && <h2 class="ms-h2">{title}</h2>}
+        </div>
+      )
+    }
+    <slot />
+  </div>
+</section>

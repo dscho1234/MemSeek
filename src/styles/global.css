@@ -166,3 +166,623 @@ main .katex-display {
     @apply cursor-pointer;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   MemSeek page layer.
+   Feel: a white page with Inter text and serif prose, a sticky translucent top
+   bar, pill buttons and soft cards (as on the Agentic-Motion-Adaptation page),
+   combined with the Physical Intelligence look of the paper figures: warm cream
+   bands (#f5f1e5), monospace labels, pastel fills with dark outlines.
+   Phase colors are those of Fig. 1: search yellow, recall blue, act green;
+   remembered 3D boxes are purple.
+   ════════════════════════════════════════════════════════════════════════════ */
+:root {
+  --ms-bg: #ffffff;
+  --ms-cream: #f5f1e5;
+  --ms-cream-2: #ece6d4;
+  --ms-ink: #15171a;
+  --ms-ink-2: #3a3f46;
+  --ms-muted: #6a7079;
+  --ms-faint: #9aa0a8;
+  --ms-hair: #e7e2d4;
+  --ms-outline: #282828;
+
+  --ms-search: #f7ce63;
+  --ms-search-ink: #6b5200;
+  --ms-search-soft: #fdf3d6;
+  --ms-recall: #a6c2db;
+  --ms-recall-ink: #1f3d5c;
+  --ms-recall-soft: #eaf1f7;
+  --ms-act: #bcd5aa;
+  --ms-act-ink: #2c4a1f;
+  --ms-act-soft: #eef5e8;
+  --ms-box: #b597e1;
+  --ms-box-ink: #5b3f8c;
+
+  --ms-radius: 16px;
+  --ms-shadow: 0 1px 2px rgba(21, 23, 26, 0.04), 0 12px 32px -16px rgba(21, 23, 26, 0.16);
+  --ms-shadow-lg: 0 1px 2px rgba(21, 23, 26, 0.05), 0 24px 60px -28px rgba(21, 23, 26, 0.28);
+  --ms-topbar: 56px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--ms-topbar) + 12px);
+}
+
+.font-mono-ms {
+  font-family: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+}
+.font-serif-ms {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+/* top bar: transparent over the hero, white once the page scrolls past it */
+.ms-topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--ms-topbar);
+  color: #fff;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.ms-topbar.scrolled {
+  color: var(--ms-ink);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom-color: var(--ms-hair);
+}
+.ms-topbar a {
+  color: inherit;
+  text-decoration: none;
+}
+.ms-toplinks a {
+  opacity: 0.8;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 15.5px;
+  font-weight: 500;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+.ms-toplinks a:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.14);
+}
+.ms-topbar.scrolled .ms-toplinks a:hover {
+  background: var(--ms-cream);
+}
+
+/* sections: full-bleed bands, alternating white and cream */
+.ms-section {
+  padding-block: 84px;
+}
+.ms-band {
+  background: var(--ms-cream);
+  border-block: 1px solid var(--ms-hair);
+}
+.ms-eyebrow {
+  margin: 0 0 12px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ms-muted);
+}
+.ms-h2 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ms-ink);
+}
+.ms-lede {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--ms-ink-2);
+}
+.ms-caption {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ms-muted);
+  text-align: left;
+}
+.ms-caption b {
+  color: var(--ms-ink-2);
+  font-weight: 600;
+}
+
+/* pill buttons in the hero */
+.ms-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.ms-pill:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+.ms-pill.solid {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ms-ink);
+}
+.ms-pill em {
+  font-style: normal;
+  font-size: 13.5px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+.ms-pill.soon {
+  cursor: default;
+}
+.ms-pill.soon:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* phase cards (search / recall / act), PI-style pastel with a dark outline */
+.ms-phase {
+  --c: var(--ms-search);
+  --c-ink: var(--ms-search-ink);
+  --c-soft: var(--ms-search-soft);
+  border-radius: 14px;
+  background: var(--c-soft);
+  border: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
+  padding: 18px 20px;
+}
+.ms-phase.recall {
+  --c: var(--ms-recall);
+  --c-ink: var(--ms-recall-ink);
+  --c-soft: var(--ms-recall-soft);
+}
+.ms-phase.act {
+  --c: var(--ms-act);
+  --c-ink: var(--ms-act-ink);
+  --c-soft: var(--ms-act-soft);
+}
+.ms-tag {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--c);
+  border: 1.5px solid var(--ms-outline);
+  box-shadow: 1.5px 1.5px 0 var(--ms-outline);
+  color: var(--ms-ink);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* stat callouts */
+.ms-stat {
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--ms-hair);
+  box-shadow: var(--ms-shadow);
+  padding: 18px 20px;
+}
+.ms-stat .num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(26px, 3.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ms-ink);
+  line-height: 1.1;
+}
+.ms-stat .what {
+  margin-top: 6px;
+  font-size: 16.5px;
+  line-height: 1.45;
+  color: var(--ms-ink-2);
+}
+.ms-stat .sub {
+  margin-top: 6px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 14px;
+  color: var(--ms-muted);
+}
+
+/* component cards (method) */
+.ms-card {
+  border-radius: var(--ms-radius);
+  background: #fff;
+  border: 1px solid var(--ms-hair);
+  box-shadow: var(--ms-shadow);
+  padding: 20px 22px;
+}
+.ms-card .idx {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ms-faint);
+}
+
+/* video tiles */
+.ms-tile {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--ms-hair);
+  box-shadow: var(--ms-shadow);
+}
+.ms-tile video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 0;
+  background: #111;
+}
+.ms-tile figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px 12px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ms-ink);
+}
+.ms-tile figcaption span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ms-muted);
+  white-space: nowrap;
+}
+
+/* figures framed like the paper's cream panels */
+.ms-figure {
+  margin: 0;
+}
+.ms-figure .frame {
+  border-radius: var(--ms-radius);
+  background: #fff;
+  border: 1px solid var(--ms-hair);
+  box-shadow: var(--ms-shadow-lg);
+  padding: 14px;
+  overflow: hidden;
+}
+.ms-figure img,
+.ms-figure picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 !important;
+  max-height: none !important;
+  border-radius: 8px;
+}
+
+/* BibTeX */
+.ms-bib {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 15px;
+  line-height: 1.6;
+  background: #fff;
+  border: 1px solid var(--ms-hair);
+  border-radius: 12px;
+  padding: 16px 18px;
+  color: var(--ms-ink-2);
+  white-space: pre-wrap;
+}
+
+/* fade in on scroll */
+.ms-fade {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.ms-fade.visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* scroll cue under the hero */
+.ms-cue {
+  animation: ms-bob 2.2s ease-in-out infinite;
+}
+@keyframes ms-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+/* ── short version first: TL;DR headline, takeaway cards, big bullets, folded long text ── */
+.ms-tldr {
+  margin: 0;
+  max-width: 62rem;
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ms-ink);
+  text-wrap: balance;
+}
+.ms-tldr .hl {
+  padding: 0 0.14em;
+  border-radius: 6px;
+  background: var(--hl);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.ms-take {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: var(--ms-radius);
+  background: #fff;
+  border: 1px solid var(--ms-hair);
+  box-shadow: var(--ms-shadow);
+  padding: 20px 22px;
+}
+.ms-take .ms-tag {
+  align-self: flex-start;
+}
+.ms-take .head {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ms-ink);
+}
+.ms-take .body {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ms-ink-2);
+}
+.ms-take .num {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--ms-hair);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ms-muted);
+}
+/* Inline text links (Tailwind's preflight leaves links unstyled in not-prose blocks). */
+.ms-a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+.ms-a:hover {
+  text-decoration-color: currentColor;
+}
+.ms-take .num b {
+  display: block;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: var(--ms-ink);
+}
+.ms-lead {
+  margin: 0;
+  max-width: 54rem;
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ms-ink);
+}
+.ms-points {
+  /* no margin here: unlayered rules would override the mt-* utilities */
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  max-width: 54rem;
+}
+.ms-points li {
+  position: relative;
+  margin: 0;
+  padding-left: 32px;
+  font-size: clamp(18px, 1.8vw, 21px);
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--ms-ink);
+}
+.ms-points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.42em;
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  background: var(--dot, var(--ms-search));
+  border: 1.5px solid var(--ms-outline);
+}
+.ms-points li span {
+  display: block;
+  margin-top: 3px;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ms-ink-2);
+}
+.ms-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 14px 0 0;
+  font-size: 16px;
+  color: var(--ms-ink-2);
+}
+.ms-chips span {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--ms-hair);
+}
+.ms-chips b {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  margin-right: 6px;
+  color: var(--ms-ink);
+}
+.ms-more {
+  margin-top: 28px;
+}
+.ms-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ms-hair);
+  background: #fff;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ms-ink-2);
+  cursor: pointer;
+  list-style: none;
+}
+.ms-more summary::-webkit-details-marker {
+  display: none;
+}
+.ms-more summary::before {
+  content: "+";
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+.ms-more[open] summary::before {
+  content: "−";
+}
+.ms-more .ms-lede {
+  margin: 18px 0 0;
+  max-width: 54rem;
+}
+
+/* TL;DR: the hypothesis under the headline */
+.ms-hyp {
+  max-width: 54rem;
+  font-size: clamp(17px, 1.7vw, 20px);
+  line-height: 1.5;
+  color: var(--ms-ink-2);
+}
+.ms-hyp b {
+  color: var(--ms-ink);
+}
+
+/* results: one numbered claim per block (no margin here: the mt-* utilities set it) */
+.ms-claim {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  max-width: 58rem;
+}
+.ms-claim .n {
+  flex: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--ms-ink);
+  transform: translateY(-4px);
+}
+.ms-claim h3 {
+  margin: 0;
+  font-size: clamp(21px, 2.3vw, 27px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ms-ink);
+}
+
+/* Towel / Doll switch above a result video (TaskSwitch.astro) */
+.ms-task-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.ms-task-bar span {
+  margin-right: 6px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ms-muted);
+}
+.ms-task-bar button {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ms-hair);
+  background: #fff;
+  color: var(--ms-ink-2);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.ms-task-bar button:hover {
+  background: var(--ms-cream);
+}
+.ms-task-bar button[aria-pressed="true"] {
+  background: var(--ms-ink);
+  border-color: var(--ms-ink);
+  color: #fff;
+}
+
+/* the two tasks of the results section, one short line each */
+.ms-tasks {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(18px, 1.9vw, 21px);
+  line-height: 1.4;
+  color: var(--ms-ink);
+}
+.ms-tasks li {
+  margin: 0;
+}
+.ms-tasks b {
+  display: inline-block;
+  min-width: 6.2em;
+  font-weight: 700;
+}
+.ms-tasks span {
+  color: var(--ms-muted);
+  font-size: 0.82em;
+}

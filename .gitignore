@@ -22,3 +22,10 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# intermediate media clips (scripts/make_media.sh)
+.media_raw/
+scripts/datasphere/cache/
+
+# Python caches
+__pycache__/

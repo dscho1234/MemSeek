@@ -1,0 +1,25 @@
+---
+// A muted, looping clip with a label. It plays only while it is on screen (see index.astro),
+// so a page with many clips does not decode them all at once.
+interface Props {
+  src: string;
+  label: string;
+  note?: string;
+  controls?: boolean;
+}
+
+const { src, label, note, controls = false } = Astro.props;
+---
+
+<figure class="ms-tile not-prose">
+  <video
+    src={src}
+    muted
+    loop
+    playsinline
+    preload="none"
+    controls={controls}
+    data-autoplay-visible
+    aria-label={label}></video>
+  <figcaption>{label}{note && <span>{note}</span>}</figcaption>
+</figure>

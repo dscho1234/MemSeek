@@ -1,218 +1,328 @@
 ---
-# This title is used for the browser tab and the link-preview card (see the
-# "description" and "thumbnail" keys below). The title displayed at the top of
-# the page is set separately, on the <Header> component in the body.
-title: Academic Project Page Template
-
-# The color theme of the page. Defaults to "device" (the preference set in the user's brower or operating system). Setting this to "light" or "dark" will override the user's preference. This is useful if your figures only look good in one theme.
-theme: device
-
-# This is the icon that appears in the user's browser tab. To customize, change the favicon.svg file in /public/, or add your own file to /public/ and change the filename here.
+# Browser tab and link-preview card. The title shown on the page is set on <Header> below.
+title: "MemSeek: Learning Whole-Body Search and Spatial-Memory Recall for Humanoid VLAs"
+# The figures are drawn for a light page, so the page stays light.
+theme: light
 favicon: favicon.svg
-
-# These keys are optional. If a link to your project page is in a Google search result, text message, or social media post, it will often appear as a "link preview card" based on its title, description, favicon, and thumbnail. After you publish your page, you can double check that these previews look right using [this tool](https://linkpreview.xyz/)
-description: Simple project page template for your research paper, built with Astro and Tailwind
-thumbnail: screenshot-light.png
+description: A whole-body VLA for a humanoid robot that searches for objects it has not observed, returns to objects it remembers, and searches again when a remembered object has moved.
+thumbnail: thumbnail.jpg
 ---
 
 import Header from "./components/Header.astro";
-import Video from "./components/Video.astro";
-import HighlightedSection from "./components/HighlightedSection.astro";
-import SmallCaps from "./components/SmallCaps.astro";
-import Figure from "./components/Figure.astro";
-import Picture from "./components/Picture.astro";
-import ModelViewer from "./components/ModelViewer.astro"
-import TwoColumns from "./components/TwoColumns.astro";
-import YouTubeVideo from "./components/YouTubeVideo.astro";
-import Carousel from "./components/Carousel.astro";
-import CarouselSlide from "./components/CarouselSlide.astro";
-import Wide from "./components/Wide.astro";
+import Section from "./components/Section.astro";
+import VideoTile from "./components/VideoTile.astro";
+import TaskSwitch from "./components/TaskSwitch.astro";
+import PaperFigure from "./components/PaperFigure.astro";
+import DataSphere from "./components/DataSphere.astro";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/starwind/tabs";
-import { Comparison } from "./components/Comparison.tsx";
 
-import outside from "./assets/outside.mp4";
-import dogsDiffc from "./assets/dogs-diffc.png"
-import dogsTrue from "./assets/dogs-true.png"
-import dogsMsillm from "@/assets/dogs-msillm.jpg"
+import heroVideo from "./assets/videos/hero.mp4";
+import heroPoster from "./assets/videos/hero-poster.jpg";
+import taskBasket from "./assets/videos/task-basket.mp4";
+import taskPillow from "./assets/videos/task-pillow.mp4";
+import taskDoll from "./assets/videos/task-doll.mp4";
+import taskPan from "./assets/videos/task-pan.mp4";
+import taskRacket from "./assets/videos/task-racket.mp4";
+import taskTowel from "./assets/videos/task-towel.mp4";
+import taskKick from "./assets/videos/task-kick.mp4";
+import rolloutDoll from "./assets/videos/rollout-doll.mp4";
+import rolloutPan from "./assets/videos/rollout-pan.mp4";
+import rolloutTowel from "./assets/videos/rollout-towel.mp4";
+import rolloutRacket from "./assets/videos/rollout-racket.mp4";
+import rolloutKick from "./assets/videos/rollout-kick.mp4";
+import rolloutFig1 from "./assets/videos/rollout-fig1.mp4";
+import rolloutCondP from "./assets/videos/rollout-condP.mp4";
+import rolloutCondN from "./assets/videos/rollout-condN.mp4";
+import rolloutCondH from "./assets/videos/rollout-condH.mp4";
+import rolloutCondM from "./assets/videos/rollout-condM.mp4";
+import rolloutCondPdoll from "./assets/videos/rollout-condPdoll.mp4";
+import rolloutCondNdoll from "./assets/videos/rollout-condNdoll.mp4";
+import rolloutCondHdoll from "./assets/videos/rollout-condHdoll.mp4";
+import rolloutCondMdoll from "./assets/videos/rollout-condMdoll.mp4";
+import compareP from "./assets/videos/compare-P.mp4";
+import compareN from "./assets/videos/compare-N.mp4";
+import compareH from "./assets/videos/compare-H.mp4";
+import compareM from "./assets/videos/compare-M.mp4";
+import comparePdoll from "./assets/videos/compare-Pdoll.mp4";
+import compareHdoll from "./assets/videos/compare-Hdoll.mp4";
+import compareMdoll from "./assets/videos/compare-Mdoll.mp4";
+import compareSdoll from "./assets/videos/compare-Sdoll.mp4";
+
+import figTeaser from "./assets/figures/teaser.jpg";
+import figMethod from "./assets/figures/method.png";
+import figSearch from "./assets/figures/search.png";
+import figMemory from "./assets/figures/memory_abc.png";
+import figHidden from "./assets/figures/hidden.png";
 
 <Header
-  title="Academic Project Page Template"
-  conference="Conference Name"
+  name="MemSeek"
+  subtitle="Learning Whole‑Body Search and Spatial‑Memory Recall for Humanoid VLAs"
+  venue="Under review"
   authors={[
-    {
-      name: "Roman Hauksson",
-      url: "https://roman.technology",
-      institution: "University of Texas at Dallas",
-      notes: ["*", "†"],
-    },
-    { name: "Author Two", institution: "Institution Two", notes: ["*", "†"] },
-    { name: "Author Three", institution: "Institution Three", notes: ["*"] },
-    { name: "Author Four", institution: "Institution Four" },
+    { name: "Daesol Cho", url: "https://dscho1234.github.io/", notes: ["1"] },
+    { name: "Wontaek Kim", url: "https://dnjsxor999.github.io/", notes: ["1"] },
+    { name: "Donghoon Baek", notes: ["1"] },
+    { name: "Jeongeun Park", url: "https://jeongeun-park-page.github.io/", notes: ["1"] },
+    { name: "Jinwoong Park", notes: ["2"] },
+    { name: "Akash Iyer", notes: ["1"] },
+    { name: "Joobee Park", notes: ["1"] },
+    { name: "Andrew Lieu", notes: ["3"] },
+    { name: "Jeonghwan Kim", notes: ["1"] },
+    { name: "Vineet Kulkarni", notes: ["1"] },
+    { name: "Jude Rifai", notes: ["1"] },
+    { name: "MinKi Kim", notes: ["4"] },
+    { name: "JinSeong Park", notes: ["4"] },
+    { name: "Seong-yeol Yoo", notes: ["4"] },
+    { name: "Jeyoun Dong", notes: ["5"] },
+    { name: "Joonho Lee", url: "https://lee-robotics.github.io/", notes: ["6"] },
+    { name: "Sehoon Ha", url: "https://faculty.cc.gatech.edu/~sha9/", notes: ["1"] },
   ]}
-  notes={[
-    { symbol: "*", text: "author note one" },
-    { symbol: "†", text: "author note two" },
+  affiliations={[
+    "Georgia Institute of Technology",
+    "Korea Advanced Institute of Science & Technology",
+    "Fulton Science Academy Private School",
+    "Keimyung University",
+    "Electronics and Telecommunications Research Institute",
+    "Neuromeka",
   ]}
   links={[
-    { name: "Paper", url: "https://github.com/RomanHauksson/academic-project-astro-template", icon: "ri:file-pdf-2-line" },
-    { name: "Code", url: "https://github.com/RomanHauksson/academic-project-astro-template", icon: "ri:github-line" },
-    { name: "arXiv", url: "https://github.com/RomanHauksson/academic-project-astro-template", icon: "academicons:arxiv" },
-    { name: "Slides", url: "https://github.com/RomanHauksson/academic-project-astro-template", icon: "ri:slideshow-2-line" },
+    { name: "Paper", icon: "ri:file-pdf-2-line", url: `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}MemSeek.pdf` },
+    { name: "arXiv", icon: "academicons:arxiv", soon: true },
+    { name: "Code", icon: "ri:github-line", soon: true },
+    { name: "Dataset", icon: "ri:database-2-line", url: "https://huggingface.co/datasets/sehoonha/ha-lab-dataset" },
   ]}
->
-  {/*
-    Optionally place a cover image or video behind the header. Import the
-    asset (from src/assets/, so images are optimized) and pass it through the
-    "background" slot using the Picture or Video component:
+  video={heroVideo}
+  poster={heroPoster.src}
+/>
 
-      <Picture slot="background" src={cover} alt="" />
-      <Video slot="background" src={outside} controls={false} />
-  */}
-  <Picture slot="background" src={dogsTrue} alt="" priority />
-</Header>
+<Section id="abstract" eyebrow="TL;DR" band wide>
+  <div class="not-prose ms-fade">
+    <p class="ms-tldr">A humanoid VLA that <span class="hl" style="--hl: var(--ms-search)">searches</span> for objects it has not seen and <span class="hl" style="--hl: var(--ms-recall)">returns</span> to the ones it remembers.</p>
+    <p class="ms-hyp mt-5"><b>Our hypothesis:</b> one policy that coordinates search and memory-guided return reaches out-of-view objects sooner than a policy with either ability alone.</p>
+    <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div class="ms-take">
+        <span class="ms-tag" style="--c: var(--ms-search)">Search</span>
+        <div class="head">Learns to search with its whole body</div>
+        <div class="body">A neck camera that follows the operator's head records the gaze, so demonstrations teach the robot where to look, turn and walk.</div>
+        <div class="num"><b>−36 to −56%</b>time to reach an unseen object, vs. a scripted scan, π<sub>0.5</sub> and GR00T</div>
+      </div>
+      <div class="ms-take">
+        <span class="ms-tag" style="--c: var(--ms-recall)">Recall</span>
+        <div class="head">Returns to objects out of view</div>
+        <div class="body">A map-anchored object memory and a gated memory path turn the robot back toward a remembered target.</div>
+        <div class="num"><b>−64.2%</b>time to bring a hidden target back into view, vs. π<sub>0.5</sub></div>
+      </div>
+      <div class="ms-take">
+        <span class="ms-tag" style="--c: var(--ms-box)">Data</span>
+        <div class="head">60 hours of whole-body demonstrations</div>
+        <div class="body">Teleoperated with whole-body, dexterous-hand and neck actions. The dataset is public on <a class="ms-a" href="https://huggingface.co/datasets/sehoonha/ha-lab-dataset" target="_blank" rel="noopener noreferrer">Hugging Face</a>.</div>
+        <div class="num"><b>2,167</b>demonstrations of 38 tasks</div>
+      </div>
+    </div>
+    <details class="ms-more">
+      <summary>Read the full abstract</summary>
+      <p class="ms-lede">Everyday tasks are often partially observable, and people handle them by finding unobserved objects through active perception and returning to observed ones through spatial memory. However, prior robot policies focus on only one of the two. We hypothesize that coordinating visual search and memory-guided return within one vision-language-action (VLA) policy improves task performance over either ability alone. Coordinating the two is challenging because the same body and gaze motions draw on different information: the current image during search and the memory of an object outside the image during return. We present <b>MemSeek</b>, a whole-body VLA that selects its current target from a map-anchored object memory. A vision path learns to search from the current image through demonstrations with a head-following neck camera, and a gated memory path learns to return to the selected out-of-view target from the memory. To train both paths, we collected 60 hours of teleoperated demonstrations with whole-body, dexterous-hand and neck actions. Given language instructions, MemSeek enables a real Unitree G1 to carry a frying pan, push a laundry basket and kick a ball in scenes where the required objects are not all in view. In preliminary trials, its learned search reached an unobserved object in 39.8% less time than a scripted scan, and its memory found a hidden target in 64.2% less time than π<sub>0.5</sub>.</p>
+    </details>
+  </div>
+</Section>
 
-<HighlightedSection>
+<Section id="videos" eyebrow="Real robot" title="Whole-body tasks on a real humanoid" wide>
+  <p class="ms-fade">
+    Autonomous rollouts on a Unitree G1 with two dexterous hands and an actuated neck camera, one language instruction per clip.
+  </p>
+  <div class="not-prose grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <VideoTile src={taskBasket} label="Push a laundry basket" note="3× speed" />
+    <VideoTile src={taskPan} label="Lift a frying pan off the stove" note="sped up" />
+    <VideoTile src={taskKick} label="Kick a ball under the table" note="sped up" />
+    <VideoTile src={taskRacket} label="Grab a tennis racket from the bed" note="sped up" />
+    <VideoTile src={taskDoll} label="Pick up a puppy doll" note="sped up" />
+    <VideoTile src={taskPillow} label="Lift a pillow" note="4× speed" />
+  </div>
 
-## Abstract
+  <div class="not-prose ms-fade mt-16 mb-6">
+    <p class="ms-eyebrow">Full rollouts</p>
+    <h3 class="m-0 text-[22px] font-bold tracking-[-0.01em] text-[var(--ms-ink)]">Search, return and act in one task</h3>
+    <p class="mt-3 mb-0 text-[17.5px] leading-relaxed text-[var(--ms-ink-2)]">
+      Third-person, neck and room cameras. In the bar: <i>look around</i> = search, <i>back from memory</i> = return to an object out of view.
+    </p>
+  </div>
+  <Tabs defaultValue="towel" class="not-prose">
+    <TabsList class="flex-wrap">
+      <TabsTrigger value="towel">Towel → basket</TabsTrigger>
+      <TabsTrigger value="doll">Doll → basket</TabsTrigger>
+      <TabsTrigger value="pan">Pan → table</TabsTrigger>
+      <TabsTrigger value="racket">Racket → bin</TabsTrigger>
+      <TabsTrigger value="kick">Ball → under table</TabsTrigger>
+    </TabsList>
+    <TabsContent value="towel"><VideoTile src={rolloutTowel} label="Pick a towel on the black table and put it inside a laundry basket" controls /></TabsContent>
+    <TabsContent value="doll"><VideoTile src={rolloutDoll} label="Pick a puppy doll on the shelf and place it into the black basket" controls /></TabsContent>
+    <TabsContent value="pan"><VideoTile src={rolloutPan} label="Pick up a frying pan on top of the stove and place it on the black table" controls /></TabsContent>
+    <TabsContent value="racket"><VideoTile src={rolloutRacket} label="Pick a tennis racket on the bed and place it into the black trash can" controls /></TabsContent>
+    <TabsContent value="kick"><VideoTile src={rolloutKick} label="Kick a soccer ball and place it under the black table" controls /></TabsContent>
+  </Tabs>
+</Section>
 
-This is a template you can use to create a professional-looking, accessible, and performant project page for your research paper. [See the code for the template and instructions on how to use it yourself on GitHub](https://github.com/RomanHauksson/academic-project-astro-template). It's made with the [Astro web framework](https://astro.build/) and styled with [Tailwind](https://tailwindcss.com/). You write the content in [MDX](https://mdxjs.com/), which enables markdown formatting like **bold**, _italics_, and ~strikethrough~, as well as custom components like <SmallCaps>small caps.</SmallCaps>
+<Section id="overview" eyebrow="Overview" title="Three phases, two sources of information" band wide>
+  <p class="ms-lead ms-fade not-prose">For its current target, the robot is in one of three phases. The phase decides what drives body and gaze.</p>
+  <div class="not-prose ms-fade my-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div class="ms-phase">
+      <span class="ms-tag">Search</span>
+      <p class="mt-3 mb-1 text-[17px] font-semibold text-[var(--ms-ink)]">The target has not been observed.</p>
+      <p class="m-0 text-[17px] leading-relaxed text-[var(--ms-ink-2)]">The vision path moves body and gaze from the current image.</p>
+    </div>
+    <div class="ms-phase recall">
+      <span class="ms-tag">Recall</span>
+      <p class="mt-3 mb-1 text-[17px] font-semibold text-[var(--ms-ink)]">The target has been observed but is out of view.</p>
+      <p class="m-0 text-[17px] leading-relaxed text-[var(--ms-ink-2)]">A gate hands body and gaze to the memory path, which reads the remembered 3D boxes instead of the image.</p>
+    </div>
+    <div class="ms-phase act">
+      <span class="ms-tag">Act</span>
+      <p class="mt-3 mb-1 text-[17px] font-semibold text-[var(--ms-ink)]">The target is in view.</p>
+      <p class="m-0 text-[17px] leading-relaxed text-[var(--ms-ink-2)]">The vision path drives every joint, including the dexterous hands.</p>
+    </div>
+  </div>
+  <PaperFigure src={figTeaser} alt="A humanoid robot searches a room, picks up a towel, turns back to a remembered laundry basket, and searches again after a person moves the basket twice." label="One rollout with all three phases. ">
+    (1) Look around and store the basket and the towel table as 3D boxes (purple). (2) Pick up the towel. (3) Turn back to the out-of-view basket from memory. (4, 5) A person moves the basket twice. The robot searches again and places the towel. Yellow, blue and green: search, recall and act.
+  </PaperFigure>
+  <figure class="ms-figure not-prose ms-fade mt-8">
+    <div class="frame">
+      <video class="block aspect-video w-full rounded-lg bg-black" src={rolloutFig1} muted loop playsinline controls preload="none" data-autoplay-visible aria-label="The rollout of Figure 1 from the robot's neck camera, with the phase predicted by the policy"></video>
+    </div>
+    <figcaption class="ms-caption"><b>The same rollout as a video. </b>Neck camera, 3&times; speed. Bottom bar: the predicted phase. Purple marks: a person moves the basket.</figcaption>
+  </figure>
+</Section>
 
-</HighlightedSection>
+<Section id="results" eyebrow="Preliminary results" title="Learned search finds objects sooner; the memory brings the robot back" wide>
+  <div class="not-prose ms-fade">
+    <ul class="ms-tasks">
+      <li><b>Towel task</b>table → laundry basket <span>(basket at positions not in the demonstrations)</span></li>
+      <li><b>Doll task</b>shelf → black basket</li>
+    </ul>
+    <div class="ms-chips"><span><b>P</b>basket seen before the pick-up</span><span><b>N</b>basket placed after the robot turns to the object</span><span><b>H</b>basket hidden by a screen</span><span><b>M</b>basket moved while the robot faces away</span></div>
+  </div>
+  <Tabs defaultValue="P" class="not-prose ms-fade mt-8">
+    <TabsList class="flex-wrap">
+      <TabsTrigger value="P">P · observed</TabsTrigger>
+      <TabsTrigger value="N">N · not observed</TabsTrigger>
+      <TabsTrigger value="H">H · hidden</TabsTrigger>
+      <TabsTrigger value="M">M · moved</TabsTrigger>
+    </TabsList>
+    <TabsContent value="P"><TaskSwitch towel={rolloutCondP} towelLabel="Basket seen at the start. After the pick-up, the robot turns back to it from memory." doll={rolloutCondPdoll} dollLabel="Basket seen at the start. After the pick-up, the robot turns back to it from memory." /></TabsContent>
+    <TabsContent value="N"><TaskSwitch towel={rolloutCondN} towelLabel="Basket placed after the robot turns to the towel. After the pick-up, the robot searches for it." doll={rolloutCondNdoll} dollLabel="Basket placed after the robot turns to the shelf. After the pick-up, the robot searches for it." /></TabsContent>
+    <TabsContent value="H"><TaskSwitch towel={rolloutCondH} towelLabel="Screens hide the basket. The robot turns toward it from memory, then searches around the screens." doll={rolloutCondHdoll} dollLabel="A screen hides the basket. The robot turns toward it from memory, then searches around the screen." /></TabsContent>
+    <TabsContent value="M"><TaskSwitch towel={rolloutCondM} towelLabel="A person moves the basket while the robot is at the table. At the empty old spot, recall turns into search." doll={rolloutCondMdoll} dollLabel="A person moves the basket while the robot is at the shelf. At the empty old spot, recall turns into search." /></TabsContent>
+  </Tabs>
+  <div class="ms-claim not-prose ms-fade mt-16">
+    <span class="n" style="--c: var(--ms-search)">1</span>
+    <h3>The learned search finds unobserved objects sooner.</h3>
+  </div>
+  <div class="not-prose ms-fade mt-6"><TaskSwitch towel={compareN} towelLabel="Neither robot has seen the basket. MemSeek finds it 23 s sooner. The scripted sweep turns away from it twice." doll={compareSdoll} dollLabel="Neither robot sees the doll at the start. MemSeek reaches the shelf in 18.1 s, the scripted sweep in 37.5 s." /></div>
+  <div class="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
+    <div class="ms-stat not-prose ms-fade">
+      <div class="num">−36 to −56%</div>
+      <div class="what">time to reach an unseen object, vs. a scripted scan, π<sub>0.5</sub> and GR00T</div>
+      <div class="sub">median 20.4 s (towel), 18.1 s (doll) vs. 31.7–41.4 s</div>
+    </div>
+    <div class="lg:col-span-2">
+      <PaperFigure src={figSearch} alt="Cumulative curves of the time to reach the towel table and the doll shelf, MemSeek against a scripted scan, π0.5 and GR00T." label="Learned search. ">
+        Trials that reached (a) the towel table, (b) the doll shelf. Dots: medians. Scripted scan: a fixed sweep of neck and body.
+      </PaperFigure>
+    </div>
+  </div>
 
-## Visuals
+  <div class="ms-claim not-prose ms-fade mt-16">
+    <span class="n" style="--c: var(--ms-recall)">2</span>
+    <h3>The memory brings the robot back, but only when it drives body and gaze.</h3>
+  </div>
+  <div class="not-prose ms-fade mt-6"><TaskSwitch towel={compareP} towelLabel="MemSeek turns left, straight to the remembered basket. π0.5 faces the screens, then turns the long way." doll={comparePdoll} dollLabel="MemSeek turns right, straight to the remembered basket. π0.5 looks at the shelf for 20 s, then turns the long way." /></div>
+  <div class="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
+    <div class="ms-stat not-prose ms-fade">
+      <div class="num">79.5% vs 1.6%</div>
+      <div class="what">body turn reversed for a mirrored target, MemSeek vs. the vision path alone</div>
+      <div class="sub">held-out demonstrations</div>
+    </div>
+    <ul class="ms-points not-prose ms-fade lg:col-span-2">
+      <li style="--dot: var(--ms-search)">Without a memory, π<sub>0.5</sub> scans first<span>in most returns, even after it has seen the basket.</span></li>
+      <li style="--dot: var(--ms-recall)">With the memory only as an input, the vision path turns the same way<span>wherever the basket is.</span></li>
+    </ul>
+  </div>
+  <div class="mt-8">
+    <PaperFigure src={figMemory} alt="Bar charts for returns without a head scan, the offline mirror test, and the way to the basket by side." label="Memory. ">
+      (a) Returns without a head scan. (b) Body turn reversed for a mirrored target. (c) Turns toward a seen basket that end facing it, by side.
+    </PaperFigure>
+  </div>
 
-### Image
+  <div class="ms-claim not-prose ms-fade mt-16">
+    <span class="n" style="--c: linear-gradient(90deg, var(--ms-search), var(--ms-recall))">3</span>
+    <h3>Memory and search complement each other.</h3>
+  </div>
+  <Tabs defaultValue="H" class="not-prose ms-fade mt-6">
+    <TabsList class="flex-wrap">
+      <TabsTrigger value="H">H · hidden</TabsTrigger>
+      <TabsTrigger value="M">M · moved</TabsTrigger>
+    </TabsList>
+    <TabsContent value="H"><TaskSwitch towel={compareH} towelLabel="MemSeek turns toward the hidden basket from memory, then searches around the screen. π0.5 never finds it." doll={compareHdoll} dollLabel="MemSeek turns toward the hidden basket from memory, then searches around the screen. π0.5 stops at the screen and never finds it." /></TabsContent>
+    <TabsContent value="M"><TaskSwitch towel={compareM} towelLabel="Both robots recall the old spot and find it empty. MemSeek finds the basket 4.5 s later, the scripted sweep 17 s later." doll={compareMdoll} dollLabel="MemSeek recalls the old spot, finds it empty and sees the basket 3 s later. π0.5 glances at the old spot and never finds the basket." /></TabsContent>
+  </Tabs>
+  <div class="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
+    <div>
+      <div class="ms-stat not-prose ms-fade">
+        <div class="num">−64.2%</div>
+        <div class="what">time to bring a hidden basket back into view, vs. π<sub>0.5</sub></div>
+        <div class="sub">towel task, median 39.0 s vs. 108.8 s</div>
+      </div>
+      <ul class="ms-points not-prose ms-fade mt-8">
+        <li style="--dot: linear-gradient(90deg, var(--ms-search), var(--ms-recall))">Doll task<span>Hidden basket back in view: MemSeek 90.5% (median 46.0 s), π<sub>0.5</sub> 30.8%, scripted scan 0%.</span></li>
+        <li style="--dot: var(--ms-box)">Next<span>More tasks and the humanoid VLA OpenHLM.</span></li>
+      </ul>
+    </div>
+    <div class="lg:col-span-2">
+      <PaperFigure src={figHidden} alt="Cumulative curves of the time until a basket hidden by a screen is back in view in the towel and doll tasks, MemSeek against π0.5 and a scripted scan." label="Hidden basket. ">
+        H trials with the basket back in view after the pick-up: (a) towel task, (b) doll task. Dots: medians.
+      </PaperFigure>
+    </div>
+  </div>
+</Section>
 
-Use the `Picture` component to display images. If you have a figure in PDF format, you can pass in its path as the `src` prop and it will be converted into a web-friendly image automatically.
+<Section id="method" eyebrow="Method" title="A vision path, an object memory and a gated memory path" band wide>
+  <p class="ms-lead ms-fade not-prose">Three components, trained in two stages.</p>
+  <div class="not-prose ms-fade my-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div class="ms-card">
+      <div class="idx">01 · OBJECT MEMORY</div>
+      <p class="mt-2 mb-0 text-[17px] leading-relaxed text-[var(--ms-ink-2)]">Each observed object is kept as a 3D box in a map, so its direction and distance stay known after the robot turns or walks away.</p>
+    </div>
+    <div class="ms-card">
+      <div class="idx">02 · VISION PATH</div>
+      <p class="mt-2 mb-0 text-[17px] leading-relaxed text-[var(--ms-ink-2)]">A VLA reads the neck-camera image, the instruction and the memory. It selects the current target and generates every joint.</p>
+    </div>
+    <div class="ms-card">
+      <div class="idx">03 · GATED MEMORY PATH</div>
+      <p class="mt-2 mb-0 text-[17px] leading-relaxed text-[var(--ms-ink-2)]">While the target is remembered but out of view, it generates body and gaze from the memory instead of the image.</p>
+    </div>
+  </div>
+  <PaperFigure src={figMethod} alt="Architecture: a vision path with a VLM, an action expert, a phase head and a target head; a memory path that reads the top objects and the body state; and the gate used at test time." label="Architecture. ">
+    (1) The vision path generates every joint and selects the target. (2) The memory path reads the five most likely targets and the body state, but not the image. At test time, a gate hands body and gaze to the memory path while the target is out of view.
+  </PaperFigure>
+</Section>
 
-<Picture src={dogsDiffc} alt="Photo of two running dogs, lossily compressed using the DiffC algorithm" />
+<Section id="dataset" eyebrow="Dataset" title="Demonstrations that search and return" wide>
+  <div class="not-prose ms-fade grid grid-cols-2 gap-4 md:grid-cols-4">
+    <div class="ms-stat"><div class="num">2,167</div><div class="what">teleoperated demonstrations</div></div>
+    <div class="ms-stat"><div class="num">38</div><div class="what">tasks</div></div>
+    <div class="ms-stat"><div class="num">60 h</div><div class="what">of neck-camera images, joint states and actions</div></div>
+    <div class="ms-stat"><div class="num">47-D</div><div class="what">actions: 29 body, 12 hand and 2 neck joints, pelvis orientation</div></div>
+  </div>
+  <ul class="ms-points not-prose ms-fade mt-10">
+    <li style="--dot: var(--ms-search)">Teleoperated in virtual reality<span>The operator's head motion becomes the robot's gaze, so each demonstration records where to look.</span></li>
+    <li style="--dot: var(--ms-recall)">Objects lie around the robot<span>The robot has to look, turn or walk to find them. Many demonstrations also return to an object that has left the view.</span></li>
+    <li style="--dot: var(--ms-box)">Public on <a class="ms-a" href="https://huggingface.co/datasets/sehoonha/ha-lab-dataset" target="_blank" rel="noopener noreferrer">Hugging Face</a><span>Other humanoid VLAs can also learn search and return from these demonstrations.</span></li>
+  </ul>
+  <figure class="ms-figure not-prose ms-fade mt-4 mb-8">
+    <DataSphere />
+    <figcaption class="ms-caption"><b>Four kinds of motion in our dataset. </b>64 neck-camera clips each. Drag to spin, and point at a legend row to pick out one kind.</figcaption>
+  </figure>
+</Section>
 
-### Video
-
-<Video src={outside} />
-
-### Wide visual
-
-I constrained the maximum width of the text column to make sure it's readable even when the screen is wide. But images and other visuals should "break out" and take up more horizontal space: for this, try wrapping them in the `Wide` component.
-
-<Wide>
-  <Picture src={dogsDiffc} alt="Photo of two running dogs, lossily compressed using the DiffC algorithm" />
-</Wide>
-
-### Figure with caption
-
-Wrap a visual in a `Figure` component to add a caption.
-
-<Figure>
-  <Picture slot="figure" src={dogsDiffc} alt="Photo of two running dogs, lossily compressed using the DiffC algorithm" />
-  <Fragment slot="caption">A photo of two dogs running side-by-side in shallow water, lossily compressed using the [DiffC algorithm](https://jeremyiv.github.io/diffc-project-page/).</Fragment>
-</Figure>
-
-### Comparison slider
-
-Use the `Comparison` component to compare two visuals with an interactive slider.
-
-<Comparison client:idle >
-  <Picture slot="itemOne" src={dogsDiffc} alt="Photo of two running dogs, lossily compressed using the DiffC algorithm" />
-  <Picture slot="itemTwo" src={dogsTrue} alt="True photo of two dogs running side-by-side in shallow water" />
-</Comparison>
-
-### Tab panels
-
-Tab panels are a great way to display a labeled collection of related visuals without taking up too much space.
-
-<Tabs defaultValue="true">
-  <TabsList>
-    <TabsTrigger value="true">Ground truth</TabsTrigger>
-    <TabsTrigger value="diffc">DiffC (Flux-dev)</TabsTrigger>
-    <TabsTrigger value="msillm">MS-ILLM</TabsTrigger>
-  </TabsList>
-  <TabsContent value="true">
-    <Picture
-      src={dogsTrue}
-      alt="True photo of two dogs running side-by-side in shallow water"
-    />
-  </TabsContent>
-  <TabsContent value="diffc">
-    <Picture
-      src={dogsDiffc}
-      alt="Photo of two running dogs, lossily compressed using the DiffC algorithm"
-    />
-  </TabsContent>
-  <TabsContent value="msillm">
-    <Picture
-      src={dogsMsillm}
-      alt="Photo of two running dogs, lossily compressed using MS-ILLM"
-    />
-  </TabsContent>
-</Tabs>
-
-### Carousel
-
-A carousel is another useful pattern for a collection of visuals that don't necessarily have meaningful labels.
-
-<Carousel>
-  <CarouselSlide>
-    <Picture src={dogsTrue} alt="True photo of two dogs running side-by-side in shallow water" />
-  </CarouselSlide>
-  <CarouselSlide>
-    <Picture src={dogsDiffc} alt="Photo of two running dogs, lossily compressed using the DiffC algorithm" />
-  </CarouselSlide>
-  <CarouselSlide>
-    <Picture
-      src={dogsMsillm}
-      alt="Photo of two running dogs, lossily compressed using MS-ILLM"
-    />
-  </CarouselSlide>
-</Carousel>
-
-## Two columns
-
-Use the two columns component to display two columns of content. In this example, the first column contains a YouTube video embed and the second column contains an interactive 3D model viewer. By default, they display side by side, but if the screen is narrow enough (for example, on mobile), they're arranged vertically.
-
-<TwoColumns>
-  <YouTubeVideo slot="left" videoId="wjZofJX0v4M" />
-  <ModelViewer slot="right" src="/BoxVertexColors.glb" alt="A cube colored with a rainbow gradient" />
-</TwoColumns>
-
-## $\LaTeX$
-
-You can also add $\LaTeX$ formulas, rendered during the build process using [$\KaTeX$](https://katex.org/) so they're quick to load for visitors of your project page. You can write them inline, like this: $a^2 + b^2 = c^2$. Or, you can write them as a block:
-
-$$
-\int_a^b f(x) dx
-$$
-
-## Citation
-
-If you copy your bibliography into `./bibliography.bib`, you can cite papers using their BibTeX keys, and they'll be automatically formatted and included in the bibliography section at the end. For example: [@vaswani2017attention]. Note that these citations are distinct from footnotes[^mynote], which show up in a separate section if you use them.
-
-[^mynote]: On the web, they should really be called "endnotes", since each page constitutes a full document.
-
-## Table
-
-Add simple tables using [GitHub Flavored Markdown syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables):
-
-| Model | Accuracy | F1 score | Training time (hours) |
-| :--- | :---: | :---: | :---: |
-| BERT-base | 0.89 | 0.87 | 4.5 |
-| RoBERTa-large | 0.92 | 0.91 | 7.2 |
-| DistilBERT | 0.86 | 0.84 | 2.1 |
-| XLNet | 0.90 | 0.89 | 6.8 |
-
-## BibTeX citation
-
-Displaying the BibTeX entry for your paper in a code block makes it easy to copy and paste.
-
-```bibtex
-@misc{roman2024academic,
-  author = "{Roman Hauksson}",
-  title = "Academic Project Page Template",
-  year = "2024",
-  howpublished = "\url{https://research-template.roman.technology}",
-}
-```
-
-## Bibliography
-
-[^ref]
+<Section id="citation" eyebrow="Citation" title="BibTeX" band>
+  <div class="not-prose ms-bib ms-fade">The BibTeX entry will be added once the paper is public.</div>
+</Section>

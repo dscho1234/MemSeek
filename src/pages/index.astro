@@ -21,19 +21,29 @@ const {
   description,
   favicon,
   thumbnail,
-  theme = "device",
+  theme = "light",
 } = frontmatter as Frontmatter;
 
 const baseUrl = import.meta.env.BASE_URL;
 const prefix = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
+
+// Section links in the top bar (ids are set in paper.mdx).
+const nav = [
+  { id: "abstract", name: "Abstract" },
+  { id: "videos", name: "Videos" },
+  { id: "overview", name: "Overview" },
+  { id: "results", name: "Results" },
+  { id: "method", name: "Method" },
+  { id: "dataset", name: "Dataset" },
+];
 ---
 
 <!doctype html>
-<html class="bg-white dark:bg-zinc-900" lang="en" data-theme={theme}>
+<html class="bg-white" lang="en" data-theme={theme}>
   <head>
     <meta charset="UTF-8" />
     {description && <meta name="description" content={description} />}
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
     <link rel="icon" type="image/svg+xml" href={prefix + favicon} />
@@ -44,25 +54,95 @@ const prefix = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
     {thumbnail && <meta property="og:image" content={prefix + thumbnail} />}
 
     <Font
-      cssVariable="--font-noto-sans"
+      cssVariable="--font-inter"
       preload={[{ subset: "latin", style: "normal" }]}
     />
+    <Font cssVariable="--font-mono" />
+    <Font cssVariable="--font-serif" />
 
     <title>{title}</title>
   </head>
   <body
-    class="prose prose-lg prose-zinc dark:prose-invert prose-a:text-blue-600 prose-a:hover:text-blue-900 prose-a:dark:text-blue-200 prose-a:dark:hover:text-blue-100 prose-a:underline prose-a:decoration-dashed prose-a:underline-offset-4 prose-a:hover:decoration-solid prose-a:font-normal prose-code:bg-zinc-200 prose-code:dark:bg-zinc-800 prose-code:text-zinc-800 prose-code:dark:text-zinc-200 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-medium prose-code:before:content-none prose-code:after:content-none max-w-none pt-16 pb-6 font-(family-name:--font-noto-sans)"
+    class="prose prose-lg prose-zinc prose-headings:text-[var(--ms-ink)] prose-p:text-[var(--ms-ink-2)] prose-a:text-[var(--ms-recall-ink)] prose-a:underline prose-a:decoration-[var(--ms-recall)] prose-a:decoration-2 prose-a:underline-offset-4 prose-a:hover:decoration-[var(--ms-recall-ink)] prose-a:font-medium max-w-none pt-0 pb-0 text-[var(--ms-ink)] font-(family-name:--font-inter)"
   >
+    <nav class="ms-topbar not-prose" id="topbar" aria-label="Sections">
+      <div
+        class="mx-auto flex h-full w-[min(78rem,100%-2.5rem)] items-center gap-6"
+      >
+        <a href="#top" class="flex items-center gap-2.5 font-bold tracking-wide">
+          <span class="grid grid-cols-3 gap-[3px]" aria-hidden="true">
+            <i class="block h-[7px] w-[7px] rounded-full bg-[var(--ms-search)]"
+            ></i>
+            <i class="block h-[7px] w-[7px] rounded-full bg-[var(--ms-recall)]"
+            ></i>
+            <i class="block h-[7px] w-[7px] rounded-full bg-[var(--ms-act)]"
+            ></i>
+          </span>
+          <span class="text-[16px]">MemSeek</span>
+        </a>
+        <div class="ms-toplinks ml-auto hidden gap-1 md:flex">
+          {nav.map((n) => <a href={"#" + n.id}>{n.name}</a>)}
+        </div>
+      </div>
+    </nav>
+
     <main>
       <Content components={{ table: Table }} />
     </main>
-    <footer class="mx-auto max-w-[50rem] px-6 text-center">
-      <p class="prose-sm text-center">
+
+    <footer
+      class="not-prose border-t border-[var(--ms-hair)] bg-[var(--ms-cream)] px-6 py-10 text-center text-[15px] text-[var(--ms-muted)]"
+    >
+      <p class="m-0">
         Built with <a
+          class="text-[var(--ms-ink-2)] underline decoration-dashed underline-offset-4"
           href="https://research-template.roman.technology"
           rel="nofollow">Roman Hauksson-Neill's project page template</a
-        >
+        > (CC BY-SA 4.0).
       </p>
     </footer>
+
+    <script>
+      // Top bar: transparent over the hero, white once the hero has scrolled away.
+      const bar = document.getElementById("topbar");
+      const hero = document.getElementById("top");
+      if (bar && hero) {
+        new IntersectionObserver(
+          ([entry]) => bar.classList.toggle("scrolled", !entry.isIntersecting),
+          { rootMargin: "-56px 0px 0px 0px" },
+        ).observe(hero);
+      }
+
+      // Clips play only while visible (also covers clips in hidden tabs).
+      const clips = document.querySelectorAll<HTMLVideoElement>(
+        "video[data-autoplay-visible]",
+      );
+      const clipObserver = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            const v = e.target as HTMLVideoElement;
+            if (e.isIntersecting) v.play().catch(() => {});
+            else v.pause();
+          }
+        },
+        { threshold: 0.35 },
+      );
+      clips.forEach((v) => clipObserver.observe(v));
+
+      // Fade sections in as they enter the view.
+      const fades = document.querySelectorAll(".ms-fade");
+      const fadeObserver = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              fadeObserver.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.12 },
+      );
+      fades.forEach((el) => fadeObserver.observe(el));
+    </script>
   </body>
 </html>

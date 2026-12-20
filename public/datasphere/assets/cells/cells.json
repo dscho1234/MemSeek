@@ -1,0 +1,1061 @@
+{
+ "note": "sphere tile -> clip; cells index = mosaic cell (row-major 8 x 8)",
+ "classes": {
+  "search": {
+   "cells": [
+    {
+     "task": "Pick up the umbrella from the table and place it on the black chair.",
+     "episode": 14
+    },
+    {
+     "task": "Pick up the tennis ball from the table and place it in the blue plastic box",
+     "episode": 44
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 95
+    },
+    {
+     "task": "Pick up the black can on the table and place it in the trash can",
+     "episode": 34
+    },
+    {
+     "task": "Pick a frying pan on the stove and place it in the sink",
+     "episode": 6
+    },
+    {
+     "task": "Pick a table tennis paddle on top of the shelf and place it on the sofa",
+     "episode": 10
+    },
+    {
+     "task": "Pick up the white water bottle from the table and place it in the cardboard box",
+     "episode": 9
+    },
+    {
+     "task": "Pick up the pillow on the table and place it in the blue plastic basket",
+     "episode": 22
+    },
+    {
+     "task": "Pick up the tennis ball from the table and place it in the blue plastic box",
+     "episode": 28
+    },
+    {
+     "task": "Pick up the toothbrush case on the blackboard and place it on the table",
+     "episode": 15
+    },
+    {
+     "task": "Pick up the glove from the table and place it on the toy workbench",
+     "episode": 17
+    },
+    {
+     "task": "Pick up the pillow on the table and place it in the blue plastic basket",
+     "episode": 2
+    },
+    {
+     "task": "Pick a tennis ball on top of the shelf and place it into the black basket",
+     "episode": 8
+    },
+    {
+     "task": "Pick up the black nut from the table and place it in the blue plastic box",
+     "episode": 28
+    },
+    {
+     "task": "Pick up the calendar on the beige table and place it on the white table",
+     "episode": 28
+    },
+    {
+     "task": "Pick a blue trash can and place it in front of the white cabinet",
+     "episode": 27
+    },
+    {
+     "task": "Kick a soccer ball and place it under the black table",
+     "episode": 33
+    },
+    {
+     "task": "Pick up the umbrella from the table and place it on the black chair.",
+     "episode": 13
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 11
+    },
+    {
+     "task": "Push the laundry basket to the bed and put a bath towel inside",
+     "episode": 84
+    },
+    {
+     "task": "Pick up the black nut from the table and place it in the blue plastic box",
+     "episode": 17
+    },
+    {
+     "task": "Pick up the umbrella from the table and place it on the black chair.",
+     "episode": 17
+    },
+    {
+     "task": "pick a puppy doll on the shelf and place it into the black basket",
+     "episode": 87
+    },
+    {
+     "task": "Pick up the red toy tray on the table and place it on the toy workbench",
+     "episode": 30
+    },
+    {
+     "task": "Pick up the LAN cable on the carrier and place it on the table.",
+     "episode": 32
+    },
+    {
+     "task": "Pick up a towel from the top of the shelf and swipe the tennis ball on top of the table into the blue trash can",
+     "episode": 11
+    },
+    {
+     "task": "Pick up the white water bottle from the table and place it in the cardboard box",
+     "episode": 29
+    },
+    {
+     "task": "Pick up the gray nut on the table and place it in the yellow plastic box",
+     "episode": 9
+    },
+    {
+     "task": "Pick up the yellow bricks in the blue plastic box and place it in the cardboard box",
+     "episode": 35
+    },
+    {
+     "task": "Pick a frying pan on the black table and place it on the stove",
+     "episode": 40
+    },
+    {
+     "task": "Pick up the yellow bricks in the blue plastic box and place it in the cardboard box",
+     "episode": 38
+    },
+    {
+     "task": "Pick up the calendar on the beige table and place it on the white table",
+     "episode": 39
+    },
+    {
+     "task": "Pick up the black nut from the table and place it in the blue plastic box",
+     "episode": 27
+    },
+    {
+     "task": "Pick up the black can on the table and place it in the trash can",
+     "episode": 30
+    },
+    {
+     "task": "Pick up the clear water bottle on the table and place it in the yellow plastic box",
+     "episode": 37
+    },
+    {
+     "task": "Pick up the tennis ball from the table and place it in the blue plastic box",
+     "episode": 34
+    },
+    {
+     "task": "Pick up the pillow on the table and place it in the blue plastic basket",
+     "episode": 24
+    },
+    {
+     "task": "Pick up the toothbrush case on the blackboard and place it on the table",
+     "episode": 8
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 54
+    },
+    {
+     "task": "Pick up the pillow on the table and place it in the blue plastic basket",
+     "episode": 44
+    },
+    {
+     "task": "Push the laundry basket to the bed and put a bath towel inside",
+     "episode": 19
+    },
+    {
+     "task": "Pick up a frying pan on top of the stove and place it on the black table",
+     "episode": 11
+    },
+    {
+     "task": "Pick up the tennis ball from the table and place it in the blue plastic box",
+     "episode": 40
+    },
+    {
+     "task": "Pick a frying pan on the stove and place it in the sink",
+     "episode": 3
+    },
+    {
+     "task": "Pick up the toothbrush case on the blackboard and place it on the table",
+     "episode": 14
+    },
+    {
+     "task": "Pick up the umbrella from the table and place it on the black chair.",
+     "episode": 3
+    },
+    {
+     "task": "Pick up the blanket on the bed and place it on the black chair.",
+     "episode": 39
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 40
+    },
+    {
+     "task": "Pick up the gray nut on the table and place it in the yellow plastic box",
+     "episode": 28
+    },
+    {
+     "task": "Pick up the extension cord on the table and place it on the toy workbench",
+     "episode": 33
+    },
+    {
+     "task": "Pick up the white water bottle from the table and place it in the cardboard box",
+     "episode": 17
+    },
+    {
+     "task": "Pick a tennis racket on the bed and place it into the black trash can",
+     "episode": 75
+    },
+    {
+     "task": "Pick a table tennis paddle on top of the shelf and place it on the sofa",
+     "episode": 4
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 25
+    },
+    {
+     "task": "Pick a tennis ball on top of the shelf and place it into the black basket",
+     "episode": 3
+    },
+    {
+     "task": "Pick up the black can on the table and place it in the trash can",
+     "episode": 13
+    },
+    {
+     "task": "Pick up the tennis ball from the table and place it in the blue plastic box",
+     "episode": 35
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 97
+    },
+    {
+     "task": "Pick a tennis racket on the bed and place it into the black trash can",
+     "episode": 10
+    },
+    {
+     "task": "Pick up a frying pan on top of the stove and place it on the black table",
+     "episode": 59
+    },
+    {
+     "task": "Pick a frying pan on the stove and place it in the sink",
+     "episode": 12
+    },
+    {
+     "task": "Pick a frying pan on the stove and place it in the sink",
+     "episode": 10
+    },
+    {
+     "task": "Pick up the toothbrush case on the blackboard and place it on the table",
+     "episode": 20
+    },
+    {
+     "task": "Pick up the toothbrush case on the blackboard and place it on the table",
+     "episode": 36
+    }
+   ],
+   "card": {
+    "task": "Pick up the red toy tray on the table and place it on the toy workbench",
+    "episode": 20
+   }
+  },
+  "walk": {
+   "cells": [
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the gray sofa",
+     "episode": 10
+    },
+    {
+     "task": "Pick up the pillow on the table and place it in the blue plastic basket",
+     "episode": 25
+    },
+    {
+     "task": "pick a puppy doll on the shelf and place it into the black basket",
+     "episode": 22
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 24
+    },
+    {
+     "task": "Pick up the toothbrush case on the blackboard and place it on the table",
+     "episode": 1
+    },
+    {
+     "task": "Pick up the yellow bricks in the blue plastic box and place it in the cardboard box",
+     "episode": 48
+    },
+    {
+     "task": "Pick up the gray nut on the table and place it in the yellow plastic box",
+     "episode": 42
+    },
+    {
+     "task": "Pick up the gray nut on the table and place it in the yellow plastic box",
+     "episode": 40
+    },
+    {
+     "task": "Pick up the blanket on the bed and place it on the black chair.",
+     "episode": 37
+    },
+    {
+     "task": "Pick a tennis ball on top of the shelf and place it into the black basket",
+     "episode": 42
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the black chair",
+     "episode": 34
+    },
+    {
+     "task": "Pick up the clear water bottle on the table and place it in the yellow plastic box",
+     "episode": 30
+    },
+    {
+     "task": "Pick up the LAN cable on the carrier and place it on the table.",
+     "episode": 31
+    },
+    {
+     "task": "Pick up the extension cord on the table and place it on the toy workbench",
+     "episode": 18
+    },
+    {
+     "task": "Pick a blue trash can and place it in front of the white cabinet",
+     "episode": 29
+    },
+    {
+     "task": "Pick up the LAN cable on the carrier and place it on the table.",
+     "episode": 22
+    },
+    {
+     "task": "Pick up the umbrella from the table and place it on the black chair.",
+     "episode": 19
+    },
+    {
+     "task": "Pick up the black nut from the table and place it in the blue plastic box",
+     "episode": 19
+    },
+    {
+     "task": "Pick up the red toy tray on the table and place it on the toy workbench",
+     "episode": 40
+    },
+    {
+     "task": "Pick up a frying pan on top of the stove and place it on the black table",
+     "episode": 46
+    },
+    {
+     "task": "Pick up the black can on the table and place it in the trash can",
+     "episode": 19
+    },
+    {
+     "task": "Pick up the blanket on the bed and place it on the black chair.",
+     "episode": 16
+    },
+    {
+     "task": "Push the laundry basket to the bed and put a bath towel inside",
+     "episode": 22
+    },
+    {
+     "task": "pick a puppy doll on the shelf and place it in the blue basket",
+     "episode": 39
+    },
+    {
+     "task": "Pick up the green duct tape on the table and place it in the box.",
+     "episode": 20
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 20
+    },
+    {
+     "task": "Pick a frying pan on the black table and place it on the stove",
+     "episode": 38
+    },
+    {
+     "task": "Pick up the calendar on the beige table and place it on the white table",
+     "episode": 46
+    },
+    {
+     "task": "Pick up the blackboard eraser on the table and place it on the blackboard",
+     "episode": 31
+    },
+    {
+     "task": "Pick up the turtle plush toy from the table and place it on the bed.",
+     "episode": 42
+    },
+    {
+     "task": "Pick a table tennis paddle on top of the shelf and place it on the sofa",
+     "episode": 18
+    },
+    {
+     "task": "Pick up the gray nut on the table and place it in the yellow plastic box",
+     "episode": 31
+    },
+    {
+     "task": "Pick up the toothbrush case on the blackboard and place it on the table",
+     "episode": 29
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 4
+    },
+    {
+     "task": "Pick up the white water bottle from the table and place it in the cardboard box",
+     "episode": 4
+    },
+    {
+     "task": "Pick up a towel from the top of the shelf and swipe the tennis ball on top of the table into the blue trash can",
+     "episode": 17
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 0
+    },
+    {
+     "task": "Pick up a frying pan on top of the stove and place it on the black table",
+     "episode": 45
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 65
+    },
+    {
+     "task": "Pick up the towel on the beige table and place it on the white table",
+     "episode": 31
+    },
+    {
+     "task": "Pick up the blanket on the bed and place it on the black chair.",
+     "episode": 25
+    },
+    {
+     "task": "Pick up the black nut from the table and place it in the blue plastic box",
+     "episode": 31
+    },
+    {
+     "task": "Pick up the orange can on the carrier and place it in the trash can",
+     "episode": 44
+    },
+    {
+     "task": "Pick up the calendar on the beige table and place it on the white table",
+     "episode": 1
+    },
+    {
+     "task": "Pick a frying pan on the black table and place it on the stove",
+     "episode": 28
+    },
+    {
+     "task": "Pick up the tennis ball from the table and place it in the blue plastic box",
+     "episode": 1
+    },
+    {
+     "task": "Pick up the red toy tray on the table and place it on the toy workbench",
+     "episode": 49
+    },
+    {
+     "task": "Pick up the pillow on the table and place it in the blue plastic basket",
+     "episode": 15
+    },
+    {
+     "task": "Pick up the green duct tape on the table and place it in the box.",
+     "episode": 3
+    },
+    {
+     "task": "Pick up the yellow bricks in the blue plastic box and place it in the cardboard box",
+     "episode": 16
+    },
+    {
+     "task": "Push the laundry basket to the bed and put a bath towel inside",
+     "episode": 90
+    },
+    {
+     "task": "Pick a table tennis paddle on top of the shelf and place it on the sofa",
+     "episode": 2
+    },
+    {
+     "task": "Pick up the umbrella from the table and place it on the black chair.",
+     "episode": 20
+    },
+    {
+     "task": "Push the laundry basket to the bed and put a bath towel inside",
+     "episode": 42
+    },
+    {
+     "task": "Kick a soccer ball and place it under the black table",
+     "episode": 41
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the black chair",
+     "episode": 20
+    },
+    {
+     "task": "Pick a blue trash can and place it in front of the white cabinet",
+     "episode": 26
+    },
+    {
+     "task": "Pick up the blackboard eraser on the table and place it on the blackboard",
+     "episode": 33
+    },
+    {
+     "task": "Pick up the black can on the table and place it in the trash can",
+     "episode": 8
+    },
+    {
+     "task": "Pick a tennis ball on top of the shelf and place it into the black basket",
+     "episode": 41
+    },
+    {
+     "task": "Pick up the umbrella from the table and place it on the black chair.",
+     "episode": 1
+    },
+    {
+     "task": "Pick up the LAN cable on the carrier and place it on the table.",
+     "episode": 3
+    },
+    {
+     "task": "Pick up the glove from the table and place it on the toy workbench",
+     "episode": 42
+    },
+    {
+     "task": "Pick up the black can on the table and place it in the trash can",
+     "episode": 46
+    }
+   ],
+   "card": {
+    "task": "Pick up the umbrella from the table and place it on the black chair.",
+    "episode": 6
+   }
+  },
+  "manipulate": {
+   "cells": [
+    {
+     "task": "Pick up the black nut from the table and place it in the blue plastic box",
+     "episode": 40
+    },
+    {
+     "task": "Pick up the yellow bricks in the blue plastic box and place it in the cardboard box",
+     "episode": 29
+    },
+    {
+     "task": "Pick up the LAN cable on the carrier and place it on the table.",
+     "episode": 47
+    },
+    {
+     "task": "Pick up the glove from the table and place it on the toy workbench",
+     "episode": 27
+    },
+    {
+     "task": "Pick up the blanket on the bed and place it on the black chair.",
+     "episode": 15
+    },
+    {
+     "task": "Pick up the red toy tray on the table and place it on the toy workbench",
+     "episode": 24
+    },
+    {
+     "task": "Pick a table tennis paddle on top of the shelf and place it on the sofa",
+     "episode": 8
+    },
+    {
+     "task": "Pick a tennis racket on the bed and place it into the black trash can",
+     "episode": 60
+    },
+    {
+     "task": "Pick up the blackboard eraser on the table and place it on the blackboard",
+     "episode": 6
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the gray sofa",
+     "episode": 40
+    },
+    {
+     "task": "pick a puppy doll on the shelf and place it into the black basket",
+     "episode": 34
+    },
+    {
+     "task": "Pick up the green duct tape on the table and place it in the box.",
+     "episode": 38
+    },
+    {
+     "task": "Pick up the black can on the table and place it in the trash can",
+     "episode": 3
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 26
+    },
+    {
+     "task": "Pick up the calendar on the beige table and place it on the white table",
+     "episode": 33
+    },
+    {
+     "task": "Pick a tennis ball on top of the shelf and place it into the black basket",
+     "episode": 9
+    },
+    {
+     "task": "Pick up the pillow on the table and place it in the blue plastic basket",
+     "episode": 4
+    },
+    {
+     "task": "Pick up the clear water bottle on the table and place it in the yellow plastic box",
+     "episode": 7
+    },
+    {
+     "task": "Pick up the orange can on the carrier and place it in the trash can",
+     "episode": 38
+    },
+    {
+     "task": "Pick a frying pan on the stove and place it in the sink",
+     "episode": 19
+    },
+    {
+     "task": "Pick up the gray nut on the table and place it in the yellow plastic box",
+     "episode": 38
+    },
+    {
+     "task": "Pick up the tennis ball from the table and place it in the blue plastic box",
+     "episode": 3
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 21
+    },
+    {
+     "task": "Pick a blue trash can and place it in front of the white cabinet",
+     "episode": 31
+    },
+    {
+     "task": "Pick up a towel from the top of the shelf and swipe the tennis ball on top of the table into the blue trash can",
+     "episode": 23
+    },
+    {
+     "task": "Pick up the umbrella from the table and place it on the black chair.",
+     "episode": 48
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the black chair",
+     "episode": 41
+    },
+    {
+     "task": "Pick up the white water bottle from the table and place it in the cardboard box",
+     "episode": 13
+    },
+    {
+     "task": "Pick up the toothbrush case on the blackboard and place it on the table",
+     "episode": 35
+    },
+    {
+     "task": "Pick up the extension cord on the table and place it on the toy workbench",
+     "episode": 46
+    },
+    {
+     "task": "Pick up a frying pan on top of the stove and place it on the black table",
+     "episode": 19
+    },
+    {
+     "task": "Pick up the white water bottle from the table and place it in the cardboard box",
+     "episode": 46
+    },
+    {
+     "task": "Pick up a towel from the top of the shelf and swipe the tennis ball on top of the table into the blue trash can",
+     "episode": 39
+    },
+    {
+     "task": "Pick up the umbrella from the table and place it on the black chair.",
+     "episode": 40
+    },
+    {
+     "task": "Pick up the orange can on the carrier and place it in the trash can",
+     "episode": 18
+    },
+    {
+     "task": "pick a puppy doll on the shelf and place it into the black basket",
+     "episode": 85
+    },
+    {
+     "task": "Pick up the towel on the beige table and place it on the white table",
+     "episode": 12
+    },
+    {
+     "task": "pick a puppy doll on the shelf and place it in the blue basket",
+     "episode": 23
+    },
+    {
+     "task": "Pick up the blanket on the bed and place it on the black chair.",
+     "episode": 49
+    },
+    {
+     "task": "Pick up the toothbrush case on the blackboard and place it on the table",
+     "episode": 24
+    },
+    {
+     "task": "Pick up the black nut from the table and place it in the blue plastic box",
+     "episode": 11
+    },
+    {
+     "task": "Pick up a frying pan on top of the stove and place it on the black table",
+     "episode": 17
+    },
+    {
+     "task": "Pick up the turtle plush toy from the table and place it on the bed.",
+     "episode": 24
+    },
+    {
+     "task": "Pick up the blackboard eraser on the table and place it on the blackboard",
+     "episode": 40
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 7
+    },
+    {
+     "task": "Pick up the pillow on the table and place it in the blue plastic basket",
+     "episode": 40
+    },
+    {
+     "task": "Pick up the calendar on the beige table and place it on the white table",
+     "episode": 22
+    },
+    {
+     "task": "Pick a frying pan on the black table and place it on the stove",
+     "episode": 18
+    },
+    {
+     "task": "Pick up the green duct tape on the table and place it in the box.",
+     "episode": 37
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 12
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the black chair",
+     "episode": 35
+    },
+    {
+     "task": "Pick up the gray nut on the table and place it in the yellow plastic box",
+     "episode": 19
+    },
+    {
+     "task": "Pick up the clear water bottle on the table and place it in the yellow plastic box",
+     "episode": 27
+    },
+    {
+     "task": "Pick a table tennis paddle on top of the shelf and place it on the sofa",
+     "episode": 19
+    },
+    {
+     "task": "Pick a blue trash can and place it in front of the white cabinet",
+     "episode": 36
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 16
+    },
+    {
+     "task": "Pick up the black can on the table and place it in the trash can",
+     "episode": 20
+    },
+    {
+     "task": "Pick up the glove from the table and place it on the toy workbench",
+     "episode": 37
+    },
+    {
+     "task": "Pick up the extension cord on the table and place it on the toy workbench",
+     "episode": 14
+    },
+    {
+     "task": "Pick up the tennis ball from the table and place it in the blue plastic box",
+     "episode": 47
+    },
+    {
+     "task": "Pick up the red toy tray on the table and place it on the toy workbench",
+     "episode": 17
+    },
+    {
+     "task": "Pick a tennis ball on top of the shelf and place it into the black basket",
+     "episode": 28
+    },
+    {
+     "task": "Push the laundry basket to the bed and put a bath towel inside",
+     "episode": 38
+    },
+    {
+     "task": "Pick up the red toy tray on the table and place it on the toy workbench",
+     "episode": 26
+    }
+   ],
+   "card": {
+    "task": "Pick up the green duct tape on the table and place it in the box.",
+    "episode": 19
+   }
+  },
+  "squat": {
+   "cells": [
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 69
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the gray sofa",
+     "episode": 39
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 1
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the black chair",
+     "episode": 36
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 24
+    },
+    {
+     "task": "Pick a blue trash can and place it in front of the white cabinet",
+     "episode": 10
+    },
+    {
+     "task": "Pick a blue trash can and place it in front of the white cabinet",
+     "episode": 24
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 1
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 39
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the black chair",
+     "episode": 36
+    },
+    {
+     "task": "Push the laundry basket to the bed and put a bath towel inside",
+     "episode": 56
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the gray sofa",
+     "episode": 43
+    },
+    {
+     "task": "Pick a tennis racket on the bed and place it into the black trash can",
+     "episode": 36
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 5
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 17
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 93
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 1
+    },
+    {
+     "task": "Pick a blue trash can and place it in front of the white cabinet",
+     "episode": 30
+    },
+    {
+     "task": "Pick a tennis racket on the bed and place it into the black trash can",
+     "episode": 19
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the black chair",
+     "episode": 36
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 7
+    },
+    {
+     "task": "Pick a blue trash can and place it in front of the white cabinet",
+     "episode": 5
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 1
+    },
+    {
+     "task": "pick a puppy doll on the shelf and place it into the black basket",
+     "episode": 78
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the gray sofa",
+     "episode": 4
+    },
+    {
+     "task": "Pick a tennis racket on the bed and place it into the black trash can",
+     "episode": 25
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 4
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the black chair",
+     "episode": 36
+    },
+    {
+     "task": "Pick a blue trash can and place it in front of the white cabinet",
+     "episode": 15
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the black chair",
+     "episode": 36
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 1
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 23
+    },
+    {
+     "task": "Push the laundry basket to the bed and put a bath towel inside",
+     "episode": 6
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 1
+    },
+    {
+     "task": "pick a puppy doll on the shelf and place it into the black basket",
+     "episode": 13
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 72
+    },
+    {
+     "task": "Push the laundry basket to the bed and put a bath towel inside",
+     "episode": 70
+    },
+    {
+     "task": "pick a puppy doll on the shelf and place it into the black basket",
+     "episode": 13
+    },
+    {
+     "task": "Pick a blue trash can and place it in front of the white cabinet",
+     "episode": 2
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the black chair",
+     "episode": 36
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 15
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 1
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the black chair",
+     "episode": 36
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 98
+    },
+    {
+     "task": "Push the laundry basket to the bed and put a bath towel inside",
+     "episode": 74
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 1
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 3
+    },
+    {
+     "task": "pick a puppy doll on the shelf and place it into the black basket",
+     "episode": 13
+    },
+    {
+     "task": "Pick a tennis racket on the bed and place it into the black trash can",
+     "episode": 51
+    },
+    {
+     "task": "Pick a tennis racket on the bed and place it into the black trash can",
+     "episode": 29
+    },
+    {
+     "task": "Push the laundry basket to the bed and put a bath towel inside",
+     "episode": 1
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 1
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 16
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the black chair",
+     "episode": 36
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 92
+    },
+    {
+     "task": "Pick up the pillow on the bed and place it on the sofa",
+     "episode": 34
+    },
+    {
+     "task": "Pick a tennis racket on the bed and place it into the black trash can",
+     "episode": 6
+    },
+    {
+     "task": "Push the laundry basket to the bed and put a bath towel inside",
+     "episode": 59
+    },
+    {
+     "task": "Pick up a pillow on the sofa and place it on the bed",
+     "episode": 9
+    },
+    {
+     "task": "Pick a blue trash can and place it in front of the white cabinet",
+     "episode": 16
+    },
+    {
+     "task": "Pick a towel on the black table and put it inside a laundry basket",
+     "episode": 1
+    },
+    {
+     "task": "pick a puppy doll on the shelf and place it into the black basket",
+     "episode": 13
+    },
+    {
+     "task": "Pick a tennis racket on top of the shelf and place it on top of the black chair",
+     "episode": 36
+    },
+    {
+     "task": "Pick a tennis racket on the bed and place it into the black trash can",
+     "episode": 37
+    }
+   ],
+   "card": {
+    "task": "Pick a blue trash can and place it in front of the white cabinet",
+    "episode": 20
+   }
+  }
+ }
+}

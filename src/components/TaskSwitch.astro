@@ -1,0 +1,46 @@
+---
+// A result video on the towel task, with the same condition on the doll task behind a Towel / Doll switch.
+// One choice for the whole page: a click in any switch sets every switch. Towel on every page load (nothing is
+// stored, so the page also works where storage is blocked). Without a doll clip there is no switch.
+// Hidden clips pause and shown clips play through the visibility observer in index.astro.
+import VideoTile from "./VideoTile.astro";
+
+interface Props {
+  towel: string;
+  towelLabel: string;
+  doll?: string;
+  dollLabel?: string;
+}
+
+const { towel, towelLabel, doll, dollLabel = "" } = Astro.props;
+---
+
+<div class="ms-task not-prose" data-task-switch>
+  {
+    doll && (
+      <div class="ms-task-bar" role="group" aria-label="Task shown in the video">
+        <span>Task</span>
+        <button type="button" data-task="towel" aria-pressed="true">Towel</button>
+        <button type="button" data-task="doll" aria-pressed="false">Doll</button>
+      </div>
+    )
+  }
+  <div data-task-pane="towel"><VideoTile src={towel} label={towelLabel} controls /></div>
+  {doll && <div data-task-pane="doll" hidden><VideoTile src={doll} label={dollLabel} controls /></div>}
+</div>
+
+<script>
+  function setTask(task: string) {
+    for (const sw of document.querySelectorAll<HTMLElement>("[data-task-switch]")) {
+      const panes = Array.from(sw.querySelectorAll<HTMLElement>("[data-task-pane]"));
+      if (!panes.some((p) => p.dataset.taskPane === task)) continue;
+      for (const p of panes) p.hidden = p.dataset.taskPane !== task;
+      for (const b of sw.querySelectorAll<HTMLButtonElement>("[data-task]")) {
+        b.setAttribute("aria-pressed", String(b.dataset.task === task));
+      }
+    }
+  }
+  for (const b of document.querySelectorAll<HTMLButtonElement>("[data-task-switch] [data-task]")) {
+    b.addEventListener("click", () => setTask(b.dataset.task ?? "towel"));
+  }
+</script>

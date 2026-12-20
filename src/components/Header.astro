@@ -1,136 +1,158 @@
 ---
+// Full-screen hero: the teaser video plays behind the title (as on bytewrist.github.io),
+// darkened so that the white title stays legible, with pill buttons below.
 import { Icon } from "astro-icon/components";
 
 type Author = {
   name: string;
   url?: string;
-  institution?: string;
   notes?: string[];
 };
 
-type Note = {
-  symbol: string;
-  text: string;
-};
-
 type Link = {
-  url: string;
+  url?: string;
   name: string;
   icon?: string;
+  soon?: boolean;
 };
 
 interface Props {
-  title: string;
+  name: string;
+  subtitle: string;
   authors: Author[];
-  conference?: string;
-  notes?: Note[];
+  affiliations?: string[]; // numbered 1, 2, ... in order, as the authors' notes
+  venue?: string;
   links?: Link[];
+  video: string;
+  poster?: string;
 }
 
-const { title, authors, conference, notes, links } = Astro.props;
-
-const hasBackground = Astro.slots.has("background");
+const { name, subtitle, authors, affiliations, venue, links, video, poster } =
+  Astro.props;
 ---
 
 <header
-  class:list={[
-    "full-bleed relative mb-12",
-    hasBackground && "-mt-16 pt-24 pb-28",
-  ]}
+  id="top"
+  class="full-bleed relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden text-white"
 >
-  {
-    hasBackground && (
-      <div class="cover absolute inset-0 z-0 overflow-hidden">
-        <slot name="background" />
-        {/* Darken the cover so the white header text stays legible. */}
-        <div class="absolute inset-0 bg-black/40" />
-      </div>
-    )
-  }
+  <div class="not-prose absolute inset-0 z-0" aria-hidden="true">
+    <video
+      class="absolute inset-0 m-0 h-full w-full max-w-none object-cover"
+      src={video}
+      poster={poster}
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      disablepictureinpicture></video>
+    <div class="absolute inset-0 bg-black/45"></div>
+    <div
+      class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-black/40"
+    >
+    </div>
+  </div>
+
   <div
-    class:list={[
-      "relative z-10 mx-auto flex max-w-[50rem] flex-col items-center px-6 text-center",
-      hasBackground
-        ? "gap-10 text-white prose-headings:text-white [text-shadow:0_0_8px_rgba(0,0,0,0.6)]"
-        : "gap-6",
-    ]}
+    class="not-prose relative z-10 mx-auto flex max-w-[60rem] flex-col items-center gap-7 px-6 pt-24 pb-28 text-center [text-shadow:0_1px_14px_rgba(0,0,0,0.45)]"
   >
-    <h1 class="my-0 text-5xl font-medium">{title}</h1>
-    <div class="flex flex-row flex-wrap justify-center gap-x-8 gap-y-4">
-      {
-        authors.map((author) => (
-          <div class="flex flex-col items-center text-center">
-            <div class="flex flex-row text-xl">
+    {
+      venue && (
+        <p class="font-mono-ms m-0 text-[14px] font-semibold tracking-[0.14em] text-white/80 uppercase">
+          {venue}
+        </p>
+      )
+    }
+    <h1 class="m-0 font-semibold text-white">
+      <span
+        class="block text-[clamp(52px,9vw,104px)] leading-none tracking-[-0.035em]"
+      >
+        {name}
+      </span>
+      <span
+        class="mt-5 block text-[clamp(20px,2.6vw,30px)] leading-snug font-normal tracking-[-0.01em] text-balance text-white/95"
+      >
+        {subtitle}
+      </span>
+    </h1>
+
+    <div class="flex flex-col items-center gap-2">
+      <div
+        class="flex flex-row flex-wrap justify-center gap-x-6 gap-y-1 text-[17.5px] font-medium"
+      >
+        {
+          authors.map((author) => (
+            <span>
               {author.url ? (
-                <a class:list={[hasBackground && "not-prose text-blue-200 hover:text-blue-100 underline decoration-dashed underline-offset-4 hover:decoration-solid"]} href={author.url}>{author.name}</a>
+                <a class="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white" href={author.url} target="_blank" rel="noopener noreferrer">{author.name}</a>
               ) : (
                 author.name
               )}
               {author.notes && (
-                <sup class="text-xl">
-                  {author.notes.map(
-                    (note, index, array) =>
-                      note + (index < array.length - 1 ? "," : ""),
-                  )}
+                <sup class="ml-0.5 text-[0.62em] text-white/70">
+                  {author.notes.join(",")}
                 </sup>
               )}
-            </div>
-            {author.institution && <div>{author.institution}</div>}
+            </span>
+          ))
+        }
+      </div>
+      {
+        affiliations && (
+          <div class="flex flex-row flex-wrap justify-center gap-x-5 text-[16.5px] text-white/75">
+            {affiliations.map((a, i) => (
+              <span>
+                <sup class="mr-0.5 text-[0.62em] text-white/70">{i + 1}</sup>
+                {a}
+              </span>
+            ))}
           </div>
-        ))
+        )
       }
     </div>
-    {conference && <div>{conference}</div>}
-    {
-      notes && (
-        <div class="text-center text-sm">
-          {
-            // prettier-ignore
-            notes.map((note, index, array) => (
-              <span>
-                <sup>{note.symbol}</sup>{note.text}{index < array.length - 1 ? "," : ""}
-              </span>
-            ))
-          }
-        </div>
-      )
-    }
+
     {
       links && (
-        <div class="not-prose flex flex-row flex-wrap justify-center gap-2">
-          {links.map((link) => (
-            <a
-              href={link.url}
-              class:list={["flex flex-row items-center gap-2 rounded-full px-5 py-2 text-lg hover:no-underline",
-                hasBackground ? "bg-white hover:bg-zinc-200 text-zinc-800 text-shadow-none shadow-[0_0_8px_rgba(0,0,0,0.6)]" : "bg-zinc-800 text-white hover:bg-black dark:text-zinc-900 dark:hover:bg-zinc-50 dark:bg-zinc-200"
-              ]}
-            >
-              {link.icon && <Icon name={link.icon} />}
-              <span>{link.name}</span>
-            </a>
-          ))}
+        <div class="flex flex-row flex-wrap justify-center gap-2.5 [text-shadow:none]">
+          {links.map((link, i) =>
+            link.soon || !link.url ? (
+              <span class="ms-pill soon" aria-disabled="true">
+                {link.icon && <Icon name={link.icon} />}
+                <span>{link.name}</span>
+                <em>soon</em>
+              </span>
+            ) : (
+              <a
+                href={link.url}
+                class:list={["ms-pill", i === 0 && "solid"]}
+                target={/^https?:|\.pdf$/.test(link.url) ? "_blank" : undefined}
+                rel={/^https?:|\.pdf$/.test(link.url) ? "noopener noreferrer" : undefined}
+              >
+                {link.icon && <Icon name={link.icon} />}
+                <span>{link.name}</span>
+              </a>
+            ),
+          )}
         </div>
       )
     }
   </div>
-</header>
 
-<style>
-  /* Make the slotted cover (Picture/Video, or a plain <img>/<video>) fill the
-     header, overriding those components' figure styling. Scoped to `.cover`.
-     Kept as scoped CSS because expressing it with Tailwind would require
-     repeating the descendant variant on every declaration. */
-  .cover :global(:is(picture, img, video)) {
-    position: absolute;
-    inset: 0;
-    /* Zero the margin that `prose` adds to media elements, which would
-       otherwise push the cover down and expose the page background. */
-    margin: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-    object-fit: cover;
-    border-radius: 0;
-  }
-</style>
+  <a
+    href="#abstract"
+    class="not-prose ms-cue font-mono-ms absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-[13px] tracking-[0.18em] text-white/80 uppercase no-underline"
+    aria-label="Scroll to the abstract"
+  >
+    <span class="flex flex-col items-center gap-1">
+      scroll
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg
+      >
+    </span>
+  </a>
+</header>
