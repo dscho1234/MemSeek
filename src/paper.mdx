@@ -88,7 +88,7 @@ import figHidden from "./assets/figures/hidden.png";
     { name: "Paper", icon: "ri:file-pdf-2-line", url: `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}MemSeek.pdf` },
     { name: "arXiv", icon: "academicons:arxiv", soon: true },
     { name: "Code", icon: "ri:github-line", soon: true },
-    { name: "Dataset", icon: "ri:database-2-line", url: "https://huggingface.co/datasets/sehoonha/ha-lab-dataset" },
+    { name: "Dataset", icon: "ri:database-2-line", url: "https://huggingface.co/datasets/sehoonha/memseek-dataset" },
   ]}
   video={heroVideo}
   poster={heroPoster.src}
@@ -114,7 +114,7 @@ import figHidden from "./assets/figures/hidden.png";
       <div class="ms-take">
         <span class="ms-tag" style="--c: var(--ms-box)">Data</span>
         <div class="head">60 hours of whole-body demonstrations</div>
-        <div class="body">Teleoperated with whole-body, dexterous-hand and neck actions. The dataset is public on <a class="ms-a" href="https://huggingface.co/datasets/sehoonha/ha-lab-dataset" target="_blank" rel="noopener noreferrer">Hugging Face</a>.</div>
+        <div class="body">Teleoperated with whole-body, dexterous-hand and neck actions. The dataset is public on <a class="ms-a" href="https://huggingface.co/datasets/sehoonha/memseek-dataset" target="_blank" rel="noopener noreferrer">Hugging Face</a>.</div>
         <div class="num"><b>2,167</b>demonstrations of 38 tasks</div>
       </div>
     </div>
@@ -314,7 +314,7 @@ import figHidden from "./assets/figures/hidden.png";
   <ul class="ms-points not-prose ms-fade mt-10">
     <li style="--dot: var(--ms-search)">Teleoperated in virtual reality<span>The operator's head motion becomes the robot's gaze, so each demonstration records where to look.</span></li>
     <li style="--dot: var(--ms-recall)">Objects lie around the robot<span>The robot has to look, turn or walk to find them. Many demonstrations also return to an object that has left the view.</span></li>
-    <li style="--dot: var(--ms-box)">Public on <a class="ms-a" href="https://huggingface.co/datasets/sehoonha/ha-lab-dataset" target="_blank" rel="noopener noreferrer">Hugging Face</a><span>Other humanoid VLAs can also learn search and return from these demonstrations.</span></li>
+    <li style="--dot: var(--ms-box)">Public on <a class="ms-a" href="https://huggingface.co/datasets/sehoonha/memseek-dataset" target="_blank" rel="noopener noreferrer">Hugging Face</a><span>Other humanoid VLAs can also learn search and return from these demonstrations.</span></li>
   </ul>
   <figure class="ms-figure not-prose ms-fade mt-4 mb-8">
     <DataSphere />
